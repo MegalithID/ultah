@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selamat ulang tahun ke-25</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:linear-gradient(#070b24,#1b1b4b 70%,#3a2458) fixed;color:#fdf3e7;font-family:Fraunces,Georgia,serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{position:relative;z-index:1;padding:32px 16px}
+.hero{min-height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:36px}
+h1{font-size:clamp(1.8rem,6vw,3rem)}
+#kue{background:none;border:0;color:inherit;font:inherit;cursor:pointer;width:240px}
+#kue:focus-visible{outline:2px dashed #ffd27d;outline-offset:10px}
+.lilin{display:flex;justify-content:center;gap:14px;align-items:flex-end}
+.angka{position:relative;font-size:3.4rem;font-weight:700;color:#ffd27d;line-height:1}
+.angka::before{content:"";position:absolute;left:50%;top:-22px;width:14px;height:22px;margin-left:-7px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#fff,#ffb52e 50%,#ff5a2e);box-shadow:0 0 22px 8px #ffb52e66;animation:api .5s infinite alternate}
+@keyframes api{to{transform:scale(.85,1.15) rotate(4deg)}}
+.tiup .angka::before{display:none}
+.lapis{height:62px;margin:0 auto;border-radius:14px 14px 6px 6px;background:linear-gradient(#fff1f5 0 18px,#e8769b 18px);position:relative}
+.atas{width:160px}.bawah{width:230px;height:76px}
+.piring{width:240px;height:12px;border-radius:50%;background:#cfd3ff}
+#petunjuk{display:block;margin-top:18px;font:600 1.6rem Caveat,cursive}
+#isi{display:none}
+.tampil#isi{display:block}
+.galeri{display:flex;flex-direction:column;align-items:center;gap:36px;margin:30px 0}
+figure{background:#fffaf2;color:#2b2140;padding:12px 12px 8px;width:min(340px,86vw);transform:rotate(-3deg);box-shadow:0 14px 30px #0007}
+figure:nth-child(2){transform:rotate(3deg)}
+img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+figcaption{font:600 1.5rem Caveat,cursive;padding-top:6px}
+.surat{max-width:520px;margin:0 auto 30px;font-size:1.15rem;line-height:1.8}
+#musik{background:#ffd27d;color:#241a3d;border:0;border-radius:30px;padding:12px 24px;font:700 1rem Fraunces,serif;cursor:pointer}
+.meledak #kue{animation:boom .7s forwards;pointer-events:none}
+@keyframes boom{30%{transform:scale(.88)}55%{transform:scale(1.3);filter:brightness(2)}100%{transform:scale(1.8);opacity:0}}
+.serpih{position:fixed;z-index:3;pointer-events:none;border-radius:3px}
+.selesai .hero{min-height:0;gap:0;padding-top:16px}
+.selesai #kue{display:none}
+.surat{margin-top:20px}
+.selesai .hero{display:none}
+.gulungan{width:min(440px,94vw);margin:0 auto}
+.rol{position:relative;z-index:1;height:30px;border-radius:15px;background:linear-gradient(#fff6dc,#e4c891 55%,#a97f46);box-shadow:0 8px 16px #0007}
+.rol::before,.rol::after{content:"";position:absolute;top:4px;width:16px;height:22px;border-radius:8px;background:linear-gradient(#b9783f,#5a3218)}
+.rol::before{left:-12px}.rol::after{right:-12px}
+.kertas{max-height:0;overflow:hidden;margin:-6px 12px;color:#4a2f1c;background:linear-gradient(90deg,#d9bd85,#f8ecce 12%,#f8ecce 88%,#d9bd85);transition:max-height 4s ease-in-out}
+.teks{padding:34px 22px}
+.teks h2{font:600 2.2rem/1.2 Caveat,cursive;margin-bottom:18px}
+.surat{font-size:1.05rem;line-height:1.9;white-space:pre-line}
+.galeri,#musik{opacity:0;visibility:hidden;transition:opacity 1.5s,visibility 1.5s}
+.terbuka .galeri,.terbuka #musik{opacity:1;visibility:visible}
+</style>
+</head>
+<body>
+<canvas id="langit"></canvas>
+<main>
+  <section class="hero">
+    <h1 id="judul">Ada kejutan buat kamu</h1>
+    <button id="kue" aria-label="Tiup lilin ulang tahun">
+      <div class="lilin"><span class="angka">2</span><span class="angka">5</span></div>
+      <div class="lapis atas"></div>
+      <div class="lapis bawah"></div>
+      <div class="piring"></div>
+      <span id="petunjuk">Buat harapan, lalu klik kuenya</span>
+    </button>
+  </section>
+  <section id="isi">
+    <div class="gulungan">
+      <div class="rol"></div>
+      <div class="kertas" id="kertas"><div class="teks">
+        <h2 id="sapaan"></h2>
+        <p class="surat" id="pesan"></p>
+      </div></div>
+      <div class="rol"></div>
+    </div>
+    <div class="galeri">
+      <figure><img data-foto="foto1" alt="Foto kita 1"><figcaption>Mulai dari otww dulu yangg</figcaption></figure>
+      <figure><img data-foto="foto2" alt="Foto kita 2"><figcaption>udah sampai sayanggg</figcaption></figure>
+      <figure><img data-foto="foto3" alt="Foto kita 3"><figcaption>Dan sampai Love youuu</figcaption></figure>
+    </div>
+    <button id="musik">Jeda lagu</button>
+  </section>
+</main>
+<audio id="lagu" src="lagu.mp3" loop preload="auto"></audio>
+<script>
+// ===== GANTI BAGIAN INI SESUKAMU =====
+const NAMA = "Nonamanissmuuuu";
+const PESAN = `Hari ini umur kamu genap 25 tahun. Seperempat abad yang pasti isinya macam-macam: ada tawa, ada capek, ada hal yang berjalan sesuai rencana, ada juga yang tidak. Dan kamu berhasil sampai di sini. Aku bangga sama kamu.
+
+Terima kasih sudah hadir di hidupku. Terima kasih sudah mau mendengar ceritaku, sabar sama kurangku, dan membuat hari yang biasa jadi terasa lebih hangat.
+
+Di umur yang baru ini, semoga kamu selalu sehat, rezekinya lancar, dan hatinya tenang. Semoga mimpi yang kamu simpan diam-diam pelan-pelan jadi nyata. Kalau nanti ada hari yang berat, ingat kamu tidak harus menghadapinya sendirian.
+
+Malam boleh berganti dan banyak hal boleh berubah, tapi aku ingin tetap jadi orang yang menemani kamu, merayakan ulang tahunmu yang ke-26, ke-27, dan seterusnya.
+
+Love youuu. 
+dari pengagum setiamu.`;
+// =====================================
+
+const $ = id => document.getElementById(id);
+$("pesan").textContent = PESAN;
+
+// Mencari foto dengan berbagai ekstensi
+document.querySelectorAll("img[data-foto]").forEach(img => {
+  const ext = ["jpg","jpeg","png","webp","JPG","JPEG","PNG"];
+  let i = 0;
+  const coba = () => { if (i < ext.length) img.src = img.dataset.foto + "." + ext[i++]; };
+  img.onerror = coba;
+  coba();
+});
+
+const c = $("langit"), x = c.getContext("2d");
+let W, H, bintang = [], api = [], pesta = false;
+function ukur(){
+  W = c.width = innerWidth; H = c.height = innerHeight;
+  bintang = Array.from({length:120}, () => ({x:Math.random()*W, y:Math.random()*H, f:Math.random()*6}));
+}
+addEventListener("resize", ukur); ukur();
+
+function ledak(px = W*(.1+Math.random()*.8), py = H*(.08+Math.random()*.45)){
+  const warna = Math.random()*360;
+  for (let i=0;i<80;i++){
+    const a = Math.random()*Math.PI*2, v = Math.random()*5+1;
+    api.push({x:px, y:py, vx:Math.cos(a)*v, vy:Math.sin(a)*v, hidup:1, w:warna+Math.random()*30});
+  }
+}
+
+function gambar(t){
+  x.clearRect(0,0,W,H);
+  x.fillStyle = "#fff";
+  bintang.forEach(b => { x.globalAlpha = .3+.3*Math.sin(t/700+b.f); x.fillRect(b.x,b.y,2,2); });
+  api = api.filter(p => p.hidup > 0);
+  api.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.vx *= .97; p.vy = p.vy*.97+.04; p.hidup -= .012;
+    x.globalAlpha = Math.max(p.hidup,0);
+    x.strokeStyle = `hsl(${p.w},100%,68%)`; x.lineWidth = 2.5;
+    x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(p.x-p.vx*3,p.y-p.vy*3); x.stroke();
+  });
+  x.globalAlpha = 1;
+  requestAnimationFrame(gambar);
+}
+requestAnimationFrame(gambar);
+
+const lagu = $("lagu");
+
+function hancurkanKue(){
+  const r = $("kue").getBoundingClientRect();
+  const px = r.left + r.width/2, py = r.top + r.height/2;
+  const warna = ["#fff1f5","#e8769b","#ffd27d","#cfd3ff"];
+  for (let i=0;i<70;i++){
+    const s = document.createElement("i"), u = 6+Math.random()*16;
+    s.className = "serpih";
+    s.style.cssText = `left:${px}px;top:${py}px;width:${u}px;height:${u}px;background:${warna[i%4]}`;
+    document.body.appendChild(s);
+    const a = Math.random()*Math.PI*2, j = 80+Math.random()*260;
+    const dx = Math.cos(a)*j, dy = Math.sin(a)*j;
+    s.animate([
+      {transform:"translate(0,0) rotate(0)", opacity:1},
+      {transform:`translate(${dx}px,${dy}px) rotate(360deg)`, opacity:1, offset:.6},
+      {transform:`translate(${dx*1.2}px,${dy+260}px) rotate(600deg)`, opacity:0}
+    ], {duration:1300+Math.random()*600, delay:300, easing:"ease-out", fill:"both"}).onfinish = () => s.remove();
+  }
+  ledak(px, py); ledak(px, py);
+}
+$("kue").onclick = () => {
+  if (pesta) return;
+  pesta = true;
+  lagu.play().catch(() => $("musik").textContent = "Putar lagu");
+  $("kue").classList.add("tiup");
+  document.body.classList.add("meledak");
+  setTimeout(hancurkanKue, 100);
+  setTimeout(() => {
+    document.body.classList.add("selesai");
+    $("sapaan").textContent = "Selamat ulang tahun, " + NAMA + "!";
+    $("isi").classList.add("tampil");
+    const k = $("kertas");
+    setTimeout(() => k.style.maxHeight = k.scrollHeight + "px", 300);
+    k.addEventListener("transitionend", () => {
+      k.style.maxHeight = "none";
+      document.body.classList.add("terbuka");
+    }, {once:true});
+    scrollTo(0,0);
+    for (let i=0;i<4;i++) setTimeout(ledak, i*250);
+    setInterval(() => { if (!document.hidden) ledak(); }, 1100);
+  }, 1600);
+};
+
+$("musik").onclick = () => {
+  if (lagu.paused) { lagu.play(); $("musik").textContent = "Jeda lagu"; }
+  else { lagu.pause(); $("musik").textContent = "Putar lagu"; }
+};
+lagu.onerror = () => $("musik").textContent = "lagu.mp3 tidak ditemukan";
+
+// Klik di langit untuk tambah kembang api
+addEventListener("click", e => { if (pesta && !e.target.closest("button")) ledak(e.clientX, e.clientY); });
+</script>
+</body>
+</html>
